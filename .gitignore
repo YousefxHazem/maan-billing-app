@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# real runtime data (never commit real client data)
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# env
+.env
+.env.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+*.zip

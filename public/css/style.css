@@ -1,0 +1,283 @@
+/* ========================================================================
+   نظام إيصالات مركز معا للتربية الخاصة — Theme
+   Quiet, editorial, minimal: mostly monochrome (ink on warm paper), a single
+   navy accent used sparingly, hairlines instead of shadows, no gradients.
+   ======================================================================== */
+
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Cairo/Cairo-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/Cairo/Cairo-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/Cairo/Cairo-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/Cairo/Cairo-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/Cairo/Cairo-900.woff2") format("woff2");
+}
+
+/* Fraunces has full Latin/digit coverage but no Arabic glyphs at all, so
+   putting it first in the font stack makes browsers use it automatically for
+   numbers (receipt amounts, dates, counts) while Arabic text still falls
+   through to Cairo -- no manual span-wrapping needed, this is just how font
+   fallback works per-glyph. It's a refined serif with soft, characterful
+   figures -- a deliberately different, more editorial/boutique treatment for
+   numbers than a neutral grotesque or a monospace would give. */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Fraunces/Fraunces-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/Fraunces/Fraunces-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/Fraunces/Fraunces-700.woff2") format("woff2");
+}
+
+:root {
+  --navy-900: #17324a;
+  --navy-700: #1F4E78;
+  --navy-100: #eef2f5;
+  --ink: #1c1c1a;
+  --heading: #0d0d0b;
+  --muted: #767468;
+  --line: #e5e2da;
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --danger: #9c3b30;
+  --danger-bg: #f7ece9;
+  --success: #3d6b41;
+  --success-bg: #eef3ea;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+body {
+  font-family: "Fraunces", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  margin: 0;
+  direction: rtl;
+  color: var(--ink);
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection { background: var(--navy-100); color: var(--navy-900); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d8d4c8; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #c3beb0; }
+
+h1, h2, h3 { font-weight: 900; letter-spacing: -0.01em; color: var(--heading); }
+
+/* ---------------------------------- Topbar ---------------------------------- */
+header.topbar {
+  background: var(--navy-900);
+  color: #fff;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+header.topbar h1 {
+  font-size: 17px; margin: 0; font-weight: 900; letter-spacing: 0;
+  display: flex; align-items: center; gap: 12px;
+  color: #ffffff;
+}
+header.topbar .brand-logo { height: 34px; width: auto; flex: none; }
+header.topbar .user-info { font-size: 13px; display: flex; align-items: center; gap: 16px; font-weight: 500; }
+header.topbar .user-info > span { color: rgba(255,255,255,0.8); }
+header.topbar button {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.28);
+  color: #fff; padding: 7px 16px; border-radius: var(--radius); cursor: pointer;
+  font-family: inherit; font-weight: 600; font-size: 13px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+header.topbar button:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.45); }
+
+/* ---------------------------------- Nav tabs ---------------------------------- */
+nav.tabs {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 0 28px;
+  display: flex; gap: 4px; flex-wrap: wrap;
+}
+nav.tabs button {
+  background: none; border: none; padding: 14px 16px; cursor: pointer;
+  font-size: 13.5px; color: var(--muted); font-family: inherit; font-weight: 500;
+  border-bottom: 2px solid transparent; position: relative; top: 1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+nav.tabs button.active { color: var(--navy-900); font-weight: 700; border-bottom-color: var(--navy-700); }
+nav.tabs button:hover { color: var(--navy-900); }
+
+/* ---------------------------------- Layout ---------------------------------- */
+main { padding: 32px 28px; max-width: 1140px; margin: 0 auto; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}
+.card h2 {
+  margin: 0 0 16px; font-size: 15.5px; color: var(--heading);
+  font-weight: 900;
+}
+
+/* ---------------------------------- Stat strip (dashboard) ---------------------------------- */
+.stat-strip { display: flex; flex-wrap: wrap; padding: 6px 0; }
+.stat-strip .stat { flex: 1 1 160px; padding: 6px 26px; }
+.stat-strip .stat:not(:first-child) { border-inline-start: 1px solid var(--line); }
+.stat-label { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; font-weight: 500; }
+.stat-value { font-size: 24px; font-weight: 800; color: var(--heading); letter-spacing: -0.01em; }
+.stat-value.stat-danger { color: var(--danger); }
+.stat-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+.progress-bar { background: var(--navy-100); border-radius: 4px; height: 6px; overflow: hidden; margin-top: 10px; max-width: 220px; }
+.progress-bar .fill { background: var(--navy-700); height: 100%; }
+
+/* ---------------------------------- Tables ---------------------------------- */
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid var(--line); }
+th {
+  color: var(--muted); font-weight: 600;
+  font-size: 12.5px;
+}
+tr:hover td { background: var(--bg); }
+.row-late td { color: var(--danger); }
+.row-late td:first-child { font-weight: 600; }
+
+/* ---------------------------------- Badges ---------------------------------- */
+.badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+.badge.overdue { background: var(--danger-bg); color: var(--danger); }
+.badge.voided { background: #efece3; color: #6b6455; }
+.badge.ok { background: var(--success-bg); color: var(--success); }
+.badge.ended { background: var(--navy-100); color: var(--navy-700); }
+
+/* ---------------------------------- Forms ---------------------------------- */
+.stacked { display: flex; flex-direction: column; gap: 14px; max-width: 480px; }
+label { font-size: 13px; color: var(--navy-900); font-weight: 600; margin-bottom: 5px; display: inline-block; }
+input, select, textarea {
+  padding: 10px 12px; border: 1px solid #d7d3c7; border-radius: var(--radius); font-size: 14px;
+  font-family: inherit; direction: rtl; color: var(--ink); font-weight: 400;
+  background: var(--surface); width: 100%;
+  transition: border-color 0.15s ease;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--navy-700); box-shadow: 0 0 0 3px rgba(31, 78, 120, 0.1);
+}
+textarea { resize: vertical; min-height: 60px; }
+input[type="date"], input[type="month"] { cursor: pointer; }
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator {
+  filter: invert(20%) sepia(24%) saturate(1200%) hue-rotate(175deg) brightness(0.9);
+  cursor: pointer;
+}
+
+/* ---------------------------------- Buttons ---------------------------------- */
+button.primary {
+  background: var(--navy-900);
+  color: #fff; border: none; padding: 11px 22px;
+  border-radius: var(--radius); cursor: pointer; font-size: 14px; font-weight: 600;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+button.primary:hover { background: var(--navy-700); }
+
+button.secondary {
+  background: #fff; color: var(--navy-900); border: 1px solid var(--line); padding: 10px 18px;
+  border-radius: var(--radius); cursor: pointer; font-size: 14px; font-family: inherit; font-weight: 500;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+button.secondary:hover { background: var(--bg); border-color: #cfcabb; }
+
+button.danger {
+  background: var(--danger);
+  color: #fff; border: none; padding: 8px 14px; border-radius: var(--radius); cursor: pointer;
+  font-family: inherit; font-weight: 600; font-size: 13px;
+  transition: background 0.15s ease;
+}
+button.danger:hover { background: #82301f; }
+
+button.small { padding: 5px 11px; font-size: 12px; }
+
+/* ---------------------------------- Filters ---------------------------------- */
+.filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; align-items: end; }
+.filters .field { display: flex; flex-direction: column; gap: 5px; }
+.filters label { font-size: 12px; }
+
+/* ---------------------------------- Notifications ---------------------------------- */
+.notif-list { display: flex; flex-direction: column; gap: 1px; }
+.notif-item {
+  background: var(--surface); border-inline-start: 2px solid var(--danger); padding: 12px 16px;
+  cursor: pointer; font-size: 13.5px; font-weight: 400; border-bottom: 1px solid var(--line);
+  transition: background 0.12s ease;
+}
+.notif-item:hover { background: var(--bg); }
+
+/* ---------------------------------- Login ---------------------------------- */
+.login-wrap {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: var(--bg);
+}
+.login-box {
+  background: var(--surface); padding: 40px 36px 32px; border-radius: var(--radius);
+  width: 340px; border: 1px solid var(--line); text-align: center;
+}
+.login-box .login-logo { height: 76px; width: auto; margin-bottom: 16px; }
+.login-box h1 { color: var(--heading); font-size: 19px; margin: 0 0 6px; font-weight: 900; letter-spacing: -0.01em; }
+.login-box p.sub { color: var(--muted); font-size: 13px; margin-bottom: 26px; font-weight: 400; }
+.login-box button.primary { padding: 12px 20px; font-size: 14.5px; }
+
+/* ---------------------------------- Messages ---------------------------------- */
+.msg { padding: 11px 15px; border-radius: var(--radius); font-size: 13.5px; margin-bottom: 14px; font-weight: 500; }
+.msg.error { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(156,59,48,0.2); }
+.msg.success { background: var(--success-bg); color: var(--success); border: 1px solid rgba(61,107,65,0.2); }
+
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.muted { color: var(--muted); font-size: 12.5px; font-weight: 400; }

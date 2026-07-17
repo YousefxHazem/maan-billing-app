@@ -1,0 +1,5 @@
+arabic_reshaper
+python-bidi
+Pillow
+pypdf
+reportlab
